@@ -11,7 +11,13 @@
 2. Merge to `main` through a PR.
 3. Tag the merge commit `vX.Y.Z` and create a GitHub release.
 
-The Anthropic directory picks up new commits on `main` automatically (with a re-scan). Cursor re-reviews updates. The OpenAI directory needs a new ZIP for metadata or skill changes: run `scripts/build-openai-zip.sh` and upload it at platform.openai.com/plugins (MCP server changes are picked up by OpenAI's daily scan, no upload needed).
+The Anthropic directory picks up new commits on `main` automatically (with a re-scan). Cursor re-reviews updates. The OpenAI directory needs a new ZIP for metadata or skill changes, uploaded at platform.openai.com/plugins (MCP server changes are picked up by OpenAI's daily scan, no upload needed). Only the Codex-format files go in, so the portal reads `.codex-plugin/plugin.json` and `agents/codex/mcp.json`. From the repo root:
+
+```bash
+zip -qr "hud-openai-$(jq -r .version .codex-plugin/plugin.json).zip" .codex-plugin agents/codex skills assets/icon.png README.md LICENSE -x '*.DS_Store'
+```
+
+The repo holds no scripts on purpose: the Anthropic directory refuses scripts and other non-text files from organizations that aren't Verified.
 
 ## OAuth callbacks
 

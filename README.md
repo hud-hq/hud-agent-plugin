@@ -80,7 +80,6 @@ One repo, three manifests, one shared `skills/` directory:
 agents/codex/mcp.json                          MCP config for Codex (URL only, Codex brings its own OAuth client)
 agents/cursor/mcp.json                         MCP config for Cursor (Cursor's OAuth field format)
 skills/                                        Skills shared by all three
-scripts/build-openai-zip.sh                    Builds the ZIP for the OpenAI plugin directory
 ```
 
 The MCP config is split per agent because each one spells static OAuth client settings differently.
