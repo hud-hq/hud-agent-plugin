@@ -74,11 +74,9 @@ One repo, three manifests, one shared `skills/` directory:
 
 ```
 .claude-plugin/plugin.json, marketplace.json   Claude Code (Codex also reads the marketplace)
-.codex-plugin/plugin.json                      Codex
-.cursor-plugin/plugin.json                     Cursor
+.codex-plugin/plugin.json                      Codex, with its MCP config inline (URL only, Codex brings its own OAuth client)
+.cursor-plugin/plugin.json                     Cursor, with its MCP config inline (Cursor's OAuth field format)
 .mcp.json                                      MCP config for Claude Code
-mcp/codex/mcp.json                             MCP config for Codex (URL only, Codex brings its own OAuth client)
-mcp/cursor/mcp.json                            MCP config for Cursor (Cursor's OAuth field format)
 skills/                                        Skills shared by all three
 ```
 

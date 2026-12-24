@@ -20,7 +20,22 @@
     "mcp"
   ],
   "skills": "./skills/",
-  "mcpServers": "./mcp/codex/mcp.json",
+  "mcpServers": {
+    "hud": {
+      "type": "http",
+      "url": "https://mcp.hud.io/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "cimd"
+            }
+          }
+        }
+      }
+    }
+  },
   "interface": {
     "displayName": "Hud",
     "shortDescription": "Production context for code",

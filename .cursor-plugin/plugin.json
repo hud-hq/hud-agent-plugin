@@ -21,5 +21,13 @@
   ],
   "logo": "assets/icon.svg",
   "skills": "./skills/",
-  "mcpServers": "./mcp/cursor/mcp.json"
+  "mcpServers": {
+    "hud": {
+      "type": "http",
+      "url": "https://mcp.hud.io/mcp",
+      "auth": {
+        "CLIENT_ID": "XyvD6NaPGbrpOL9mxglq7KUYuPXbyNB4"
+      }
+    }
+  }
 }

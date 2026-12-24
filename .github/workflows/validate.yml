@@ -15,7 +15,7 @@ jobs:
 
       - name: JSON files parse
         run: |
-          for f in .claude-plugin/*.json .codex-plugin/plugin.json .cursor-plugin/plugin.json .mcp.json mcp/*/mcp.json; do
+          for f in .claude-plugin/*.json .codex-plugin/plugin.json .cursor-plugin/plugin.json .mcp.json; do
             jq empty "$f" && echo "ok $f"
           done
 
@@ -31,7 +31,7 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           git fetch -q origin "${{ github.base_ref }}"
-          changed=$(git diff --name-only "origin/${{ github.base_ref }}"...HEAD -- skills mcp .mcp.json .claude-plugin .codex-plugin .cursor-plugin assets)
+          changed=$(git diff --name-only "origin/${{ github.base_ref }}"...HEAD -- skills .mcp.json .claude-plugin .codex-plugin .cursor-plugin assets)
           if [ -n "$changed" ]; then
             base=$(git show "origin/${{ github.base_ref }}":.claude-plugin/plugin.json | jq -r .version)
             head=$(jq -r .version .claude-plugin/plugin.json)
@@ -42,14 +42,14 @@ jobs:
 
       - name: MCP endpoint and OAuth client match across agents
         run: |
-          for f in .mcp.json mcp/codex/mcp.json mcp/cursor/mcp.json; do
+          for f in .mcp.json .codex-plugin/plugin.json .cursor-plugin/plugin.json; do
             jq -r '.mcpServers.hud.url' "$f"
           done | sort -u | wc -l | grep -qx 1
           c1=$(jq -r .mcpServers.hud.oauth.clientId .mcp.json)
-          c3=$(jq -r .mcpServers.hud.auth.CLIENT_ID mcp/cursor/mcp.json)
+          c3=$(jq -r .mcpServers.hud.auth.CLIENT_ID .cursor-plugin/plugin.json)
           [ "$c1" = "$c3" ]
           # Codex must not pin a client ID: it signs in with its own Client ID Metadata Document.
-          [ "$(jq -r '.mcpServers.hud.oauth // empty' mcp/codex/mcp.json)" = "" ]
+          [ "$(jq -r '.mcpServers.hud.oauth // empty' .codex-plugin/plugin.json)" = "" ]
 
       - uses: actions/setup-node@v4
         with:
