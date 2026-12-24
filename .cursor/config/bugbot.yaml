@@ -1,0 +1,21 @@
+# Bugbot reads this file from the PR's base branch, so edits apply to PRs opened after they merge.
+# Docs: https://cursor.com/docs/bugbot
+version: 1
+triggers:
+  drafts: false
+  frequency: everyPush
+
+review:
+  effort: smart
+  smartPrompt: >-
+    Use high for changes to MCP configs, plugin manifests (.claude-plugin/**, .codex-plugin/**,
+    .cursor-plugin/**), skills/** and .github/workflows/**. Use low for PRs that only touch other
+    docs (*.md) or images. Use default otherwise.
+  incremental: true
+
+prSummary:
+  mode: comment
+  riskScore: true
+
+autofix:
+  mode: disabled
