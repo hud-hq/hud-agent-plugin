@@ -1,7 +1,7 @@
 {
   "name": "hud",
   "displayName": "Hud",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Hud Runtime Code Sensor: function-level production context (errors, latency, deployments, forensics) for your coding agent.",
   "author": {
     "name": "Hud",
@@ -21,5 +21,5 @@
   ],
   "logo": "assets/icon.svg",
   "skills": "./skills/",
-  "mcpServers": "./agents/cursor/mcp.json"
+  "mcpServers": "./mcp/cursor/mcp.json"
 }

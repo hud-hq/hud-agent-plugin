@@ -77,8 +77,8 @@ One repo, three manifests, one shared `skills/` directory:
 .codex-plugin/plugin.json                      Codex
 .cursor-plugin/plugin.json                     Cursor
 .mcp.json                                      MCP config for Claude Code
-agents/codex/mcp.json                          MCP config for Codex (URL only, Codex brings its own OAuth client)
-agents/cursor/mcp.json                         MCP config for Cursor (Cursor's OAuth field format)
+mcp/codex/mcp.json                             MCP config for Codex (URL only, Codex brings its own OAuth client)
+mcp/cursor/mcp.json                            MCP config for Cursor (Cursor's OAuth field format)
 skills/                                        Skills shared by all three
 ```
 
